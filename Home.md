@@ -1,10 +1,15 @@
 Welcome to the SuperTokens wiki! Below are a range of topics that we thought would be fun for people to read. If there is something else that you want here, please feel free to open an issue.
 
-[How session theft is detected](https://github.com/supertokens/supertokens-core/wiki/How-session-theft-is-detected)
+### [How session theft is detected](https://github.com/supertokens/supertokens-core/wiki/How-session-theft-is-detected)
+
 About the concept of rotating refresh tokens, as well as unsolved problems in this space
 
-[How did we implement rotating refresh tokens efficiently?](https://github.com/supertokens/supertokens-core/wiki/How-did-we-implement-rotating-refresh-tokens-efficiently%3F)
+
+### [How did we implement rotating refresh tokens efficiently?](https://github.com/supertokens/supertokens-core/wiki/How-did-we-implement-rotating-refresh-tokens-efficiently%3F)
+
 Talks about the challenges with RRTs and how we have solved for those, with pseudo code
 
-[SuperTokens architecture](https://github.com/supertokens/supertokens-core/wiki/SuperTokens-Architecture)
+
+### [SuperTokens architecture](https://github.com/supertokens/supertokens-core/wiki/SuperTokens-Architecture)
+
 A diagrammatic overview of how SuperTokens fits into your infrastructure.
