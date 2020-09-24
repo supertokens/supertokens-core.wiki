@@ -9,10 +9,12 @@ A diagrammatic overview of how SuperTokens fits into your infrastructure.
 
 Describes the purpose of various files and folders present in this repo - from testing to source code structure.
 
+### [Building from source](https://github.com/supertokens/supertokens-core/wiki/Building-from-source)
+Instructions on how to build SuperTokens from source.
+
 ### [How session theft is detected](https://github.com/supertokens/supertokens-core/wiki/How-session-theft-is-detected)
 
 About the concept of rotating refresh tokens, as well as unsolved problems in this space
-
 
 ### [How did we implement rotating refresh tokens efficiently?](https://github.com/supertokens/supertokens-core/wiki/How-did-we-implement-rotating-refresh-tokens-efficiently%3F)
 
