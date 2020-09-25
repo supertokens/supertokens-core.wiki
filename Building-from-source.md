@@ -15,5 +15,26 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 Due to the code architecture, one docker image only works with one database. For example, you can build a docker image that has SuperTokens and works with a MySQL database, or one that only works with MongoDB. In fact, we distribute a docker image for each supported database.
 
 To build your own:
-1) 
- 
+1) Go to `supertokens-root` and run `./startTestingEnv --wait`.
+2) Find the correct docker repo (for your database). For example, if you want to build a docker image with MySQL, there will be a repository called [`supertokens-docker-mysql`](https://github.com/supertokens/supertokens-docker-mysql)
+3) Clone the repo you found in the previous step and make sure that it's side-by-side to the `supertokens-root` folder.
+4) Open the `Dockerfile` in an editor from the cloned repository.
+5) Remove the following lines (should be line number 2 onwards):
+    ```
+    ARG PLUGIN_NAME=mysql
+   ARG PLAN_TYPE=FREE
+    ARG CORE_VERSION=2.4.0
+    ARG PLUGIN_VERSION=1.3.0
+    RUN apt-get update && apt-get install -y curl zip
+    RUN curl -o supertokens.zip -s -X GET \
+       "https://api.supertokens.io/0/app/download?pluginName=$PLUGIN_NAME&os=linux&mode=DEV&binary=$PLAN_TYPE&targetCore=$CORE_VERSION&targetPlugin=$PLUGIN_VERSION" \
+       -H "api-version: 0"
+    RUN unzip supertokens.zip
+    RUN cd supertokens && ./install
+    ```
+6) Replace the above lines with:
+    ```
+    RUN mkdir ./supertokens
+    ADD ../supertokens-root/ ./supertokens
+    RUN cd supertokens && java -classpath "./cli/*" io.supertokens.cli.Main true $@
+    ```
