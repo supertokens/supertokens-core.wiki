@@ -49,4 +49,19 @@
 
 ---------
 
-`src/`: TODO
+`pluginInterfaceSupported.json`: This file contains the versions of the plugin interfaces that this core supports. To learn more about this interface, see the [architecture page](https://github.com/supertokens/supertokens-core/wiki/SuperTokens-Architecture).
+
+---------
+
+`src/main/java/io/supertokens/`: This contains the source code of the core.
+- `Main.java`: This is where the program starts. It loads the `config.yaml` file, starts a few cronjobs, starts the webserver and adds listeners for the kill signal.
+- `cliOptions/`: Responsible for loading the CLI options passed to this program. The options specify the location of the install directory, the port and host to bind on etc..
+- `config/`: Contains classes that load, verify and store the contents of the `config.yaml` file
+- `inmemorydb/`: This has an implementation of an in memory database using SQLite. It enables us to run the core without any actual underlying database. Like all database plugins, it must conform to a plugin interface.
+- `session/`: Contains the core logic for managing session tokens
+- `storageLayer`: Is an abstraction of the underlying storage being used.
+- `webserver/`: Contains the code for registering routes and their logic.
+
+---------
+
+`src/test/java/io/supertokens/test/`: This contains the source code of the tests for the core. Each module has its own tests, and each version of each API has its own tests.
