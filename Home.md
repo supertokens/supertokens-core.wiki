@@ -15,6 +15,8 @@ Instructions on how to build SuperTokens from source.
 ### [Versioning, git and releases](https://github.com/supertokens/supertokens-core/wiki/Versioning,-git-and-releases)
 About how git branches are organised based on versions, how testing and release tags work
 
+### [Installing OpenJDK 12.0.2 for Mac and Linux](https://github.com/supertokens/supertokens-core/wiki/Installing-OpenJDK-12.0.2-for-Mac-and-Linux)
+
 ### [How session theft is detected](https://github.com/supertokens/supertokens-core/wiki/How-session-theft-is-detected)
 
 About the concept of rotating refresh tokens, as well as unsolved problems in this space
