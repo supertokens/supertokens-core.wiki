@@ -1,9 +1,9 @@
-# For Linux
+# For Linux (Ubuntu <= v18.04)
 1. Download `OpenJDK 12.0.2` from [here](https://download.java.net/java/GA/jdk12.0.2/e482c34c86bd4bf8b56c0b35558996b9/10/GPL/openjdk-12.0.2_linux-x64_bin.tar.gz)  
   
 2. Create the /usr/java directory:  
 `sudo mkdir /usr/java`  
-3. Navigate to the directory where the archive was downloaded and move archive to the new directory:  
+3. Navigate to the directory where the archive was downloaded and move the archive to the new directory:  
 `mv openjdk-12.0.2_linux-x64_bin.tar.gz /usr/java  `  
 4. Go to this directory:  
 `cd /usr/java`  
