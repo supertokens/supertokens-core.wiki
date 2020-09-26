@@ -28,6 +28,7 @@ export PATH
 `sudo mv jdk-12.0.1.jdk /Library/Java/JavaVirtualMachines/`
 4. Check java version:  
 `java -version`
+5. In case you do not see `openjdk version "12.0.2"`, then you need to switch the default to that version. This [stackoverflow answer](https://stackoverflow.com/questions/21964709/how-to-set-or-change-the-default-java-jdk-version-on-os-x) will guide you.
 
 
   
