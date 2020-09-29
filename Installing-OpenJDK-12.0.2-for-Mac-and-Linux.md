@@ -25,7 +25,7 @@ export PATH
 2. Navigate to the directory where the archive was downloaded and extract the file  
 `tar -xzvf openjdk-12.0.2_osx-x64_bin.tar.gz`  
 3. Install the JDK  
-`sudo mv jdk-12.0.1.jdk /Library/Java/JavaVirtualMachines/`
+`sudo mv jdk-12.0.2.jdk /Library/Java/JavaVirtualMachines/`
 4. Check java version:  
 `java -version`
 5. In case you do not see `openjdk version "12.0.2"`, then you need to switch the default to that version. This [stackoverflow answer](https://stackoverflow.com/questions/21964709/how-to-set-or-change-the-default-java-jdk-version-on-os-x) will guide you.
