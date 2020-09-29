@@ -11,7 +11,7 @@ SuperTokens is a full-stack solution. This means that we offer SDKs that integra
 <img src="https://supertokens.io/docs/static/assets/arch.png" width="700px" />
 
 ## Other components
-For each of the above components to talk to each other, there needs to be an interface they agree on. Each interface has it's own versioning:
+For each of the above components to talk to each other, there needs to be an interface they agree on. Each interface has its own versioning:
 - [Plugin interface](https://github.com/supertokens/supertokens-plugin-interface): This is a Java interface that allows the core to use a database plugin that implements this interface. There are separate interfaces for `SQL` and `NoSQL` databases.
 - [Core Driver Interface (CDI)](https://app.swaggerhub.com/apis/supertokens/core-driver-interface/2.3.0): This is an `http` API spec that is used to communicate between the core and the driver (backend SDKs)
 - [Frontend Driver Interface (FDI)](https://github.com/supertokens/frontend-driver-interface): This is a `http` "header" interface that is used to communicate between the frontend SDKs and the driver (backend SDKs). A header interface is one that defines how the `http` headers should be set depending on certain operations.
