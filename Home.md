@@ -18,10 +18,5 @@ About how git branches are organised based on versions, how testing and release 
 ### [Installing OpenJDK 12.0.2 for Mac and Linux](https://github.com/supertokens/supertokens-core/wiki/Installing-OpenJDK-12.0.2-for-Mac-and-Linux)
 Instructions on how to install OpenJDK 12.0.2
 
-### [How session theft is detected](https://github.com/supertokens/supertokens-core/wiki/How-session-theft-is-detected)
-
-About the concept of rotating refresh tokens, as well as unsolved problems in this space
-
-### [How did we implement rotating refresh tokens efficiently?](https://github.com/supertokens/supertokens-core/wiki/How-did-we-implement-rotating-refresh-tokens-efficiently%3F)
-
-Talks about the challenges with RRTs and how we have solved for those, with pseudo code
+### [Session pseudo code](https://github.com/supertokens/supertokens-core/wiki/Session-pseudo-code)
+Pseudo code for how session tokens are created, verified, refreshed, regenerated and revoked.
