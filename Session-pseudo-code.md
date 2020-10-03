@@ -1,3 +1,5 @@
+The logic below is not a one-to-one mapping with the actual code. For example, the pseudo-code below does not optimise on number of db lookups, and it does not express the use of transactions for thread safety.
+
 ## Notation
 ```
 encrypt(x, y) = encrypt 'x' using the key 'y'
