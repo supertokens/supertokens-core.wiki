@@ -202,18 +202,19 @@ CODE: call token theft function
 CODE: clear cookies and throw UNAUTHORISED error
 ```
 
-# WORK IN PROGRESS BELOW---------------
-
 ## Destroying a session
-    Input from user:
-    req: express request object. Should only contain the refreshToken and idRefresh cookies
-    res: express response object
+```
+Input from user:
+req: request object. Should contain the accessToken and the idRefreshToken
+res: response object
     
-    Logic:
-    get session from cookie (above logic)
-    sessionHandle = get it from the session object.
-    delete db row where sessionHandle = sessionHandle
-    clear cookies if a row was deleted.
+Logic:
+CODE: sessionObject = get session from cookie (above logic)
+CODE: sessionHandle = get it from the sessionObject
+CODE: delete db row where sessionHandle = sessionHandle
+CODE: clear cookies if a row was deleted.
+```
 
+# WORK IN PROGRESS BELOW---------------
 
 ## Regeneration of a session
