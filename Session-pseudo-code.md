@@ -39,7 +39,7 @@ CODE: antiCsrfToken = a random string
 CODE: timeNow = time in milli now.
 
 // the refreshNonce is unique per refresh tokens. It's what makes one refresh token belonging to a session different to another one.
-CODE: refreshToken = encrypt({sessionHandle, userId, refreshNonce}, refreshTokenKey) + "." + refreshNonce
+CODE: refreshToken = encrypt({sessionHandle, userId, refreshNonce, antiCsrfToken}, refreshTokenKey) + "." + refreshNonce
 
 // the access token contains a pointer to the refresh token via rt below.
 // It may not make sense now as to why this link is needed but will become clear later.
@@ -137,49 +137,72 @@ CODE:     return session object to user.
 CODE: return session object to user using accessTokenInfo.
 ```
 
+## Refreshing a session
+```
+Input from user:
+req: request object. Should contain the refreshToken cookie and antiCsrf header if enabled
+res: response object 
+
+Logic:
+CODE: refreshTokenKey = fetched from memory / db
+CODE: jwtKey = fetched from memory / db
+
+CODE: if auth cookies are missing:
+CODE:     clear cookies and throw UNAUTHORISED
+    
+CODE: refreshToken = get token from req object
+
+
+// The function below decrypts the token and verifies that the nonce matches.
+// If this fails, clear cookies and throw UNAUTHORISED error
+CODE: refreshTokenInfo = verifyAndGetInfo(refreshToken, refreshTokenKey)
+
+CODE: if antiCsrf from request != antiCsrf in token
+CODE:     throw UNAUTHORISED
+
+CODE: <LABEL>
+CODE: sessionHandle = refreshTokenInfo.sessionHandle
+CODE: sessionInfo = read session row from db using sessionHandle
+
+CODE: if sessionInfo === undefined || sessionInfo.refreshTokenExpiryTime < now
+CODE:     clear cookies and throw UNAUTHORISED
+
+
+// if the condition below is true, it means the current token is already the parent of the session,
+// so we can issue children. Otherwise, we must make this one the parent first (see if statement below this one)
+CODE: if sessionInfo.rtHash2 === hash(hash(refreshToken))
+CODE:     refreshNonce = a random string
+CODE:     antiCsrfToken = a random string
+
+          // Notice that the prt in the newRefreshToken (which is a child token) points to the input refresh token,
+          // and likewise for the new child access token. Also notice that the new access token points to the new 
+          // refresh token "rt" key
+CODE:     newRefreshToken = encrypt({sessionHandle, userId, refreshNonce, prt: hash(refreshToken), antiCsrfToken}, refreshTokenKey) + "." + refreshNonce
+CODE:     newAccessToken = createJWTWithPayload({sessionHandle, userId, rt: hash(newRefreshToken), prt: hash(refreshToken), expiryTime, sessionInfo.jwtPayload, antiCsrfToken}, jwtKey)
+CODE:     newFrontToken = similar to how it's created in create new session
+   
+CODE:     set cookies to these new tokens using res object.
+CODE:     set anti-csrf header to the new antiCsrfToken.
+CODE:     set frontToken
+CODE:     return session object to user.
+
+
+      // If the condition below is true, it means that the input refresh token is an immediate
+      // child of the current parent refresh token. In this case, we must promote this child to become the parent,
+      // and try again
+CODE: if refreshTokenInfo.prt !== undefined && sessionInfo.rtHash2 === hash(refreshTokenInfo.prt)
+CODE:     update db row: sessionInfo.sessionHandle => {rtHash2: hash(hash(refreshToken)), now + refreshTokenExpiryTime}
+CODE:     GOTO <LABEL>
+
+
+// If the code execution comes here, it means that this refresh token was issued to this user at some point,
+// so it's valid. However, it's being used after it's no longer the parent, nor is a child. This means,
+// it must be a grandparent in which case, there has been a token theft.
+CODE: call token theft function
+CODE: clear cookies and throw UNAUTHORISED error
+```
 
 # WORK IN PROGRESS BELOW---------------
-
-## Refreshing a session
-    
-    Input from user:
-    req: express request object. Should only contain the refreshToken and idRefresh cookies
-    res: express response object 
-
-    Logic:
-    refreshTokenKey = fetched from memory / db
-    jwtKey = fetched from memory / db
-
-    if auth cookies are missing:
-        clear cookies and throw UNAUTHORISED
-    
-    refreshToken = get token from req object
-    refreshTokenInfo = verifyAndGetInfo(refreshToken, refreshTokenKey) // if this fails, clear cookies and throw UNAUTHORISED error
-
-    <LABEL>
-    sessionHandle = refreshTokenInfo.sessionHandle
-    sessionInfo = read session row from db using sessionHandle
-
-    if sessionInfo === undefined || sessionInfo.refreshTokenExpiryTime < now || sessionInfo.userId !== refreshTokenInfo.userId
-        clear cookies and throw UNAUTHORISED
-
-    if sessionInfo.rtHash2 === hash(hash(refreshToken))
-        refreshNonce = a random string
-        antiCsrfToken = a random string
-
-        newRefreshToken = encrypt({sessionHandle, userId, refreshNonce, prt: hash(refreshToken)}, refreshTokenKey) + "." + refreshNonce
-        newAccessToken = createJWTWithPayload({sessionHandle, userId, rt: hash(newRefreshToken), prt: hash(refreshToken) expiryTime, sessionInfo.jwtPayload, antiCsrfToken}, jwtKey)
-   
-        set cookies to these new tokens using res object.
-        set anti-csrf header to the new antiCsrfToken.
-        return session object to user.
-        
-    if refreshTokenInfo.prt !== undefined && sessionInfo.rtHash2 === hash(refreshTokenInfo.prt)
-        update db row: sessionInfo.sessionHandle => {rtHash2: hash(hash(refreshToken)), refreshTokenExpiryTime}
-        GOTO <LABEL>
-
-    call token theft function
-    clear cookies and throw UNAUTHORISED error
 
 ## Destroying a session
     Input from user:
