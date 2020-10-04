@@ -230,7 +230,7 @@ CODE: accessTokenInfo = getInfoFromAccessTokenWithoutVerifying(accessToken)
 CODE: newJWTPayload = userDataInJWT == null ? getJWTPayloadFromDb() : userDataInJWT
 
 
-// lmrt stands for last manual regeneration time. It will be used to know when regenerating session
+// lmrt stands for last manual regeneration time. It will be used to know when regeneration of a session
 // was called last, so that we can determine if a login screen needs to be shown (while the session is alive)
 CODE: lmrt =  now
 CODE: updateJWTPayload in db with newJWTPayload & lmrt
