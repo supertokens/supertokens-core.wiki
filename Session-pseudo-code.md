@@ -178,7 +178,7 @@ CODE:     antiCsrfToken = a random string
           // and likewise for the new child access token. Also notice that the new access token points to the new 
           // refresh token "rt" key
 CODE:     newRefreshToken = encrypt({sessionHandle, userId, refreshNonce, prt: hash(refreshToken), antiCsrfToken}, refreshTokenKey) + "." + refreshNonce
-CODE:     newAccessToken = createJWTWithPayload({sessionHandle, userId, rt: hash(newRefreshToken), prt: hash(refreshToken), expiryTime, sessionInfo.jwtPayload, antiCsrfToken}, jwtKey)
+CODE:     newAccessToken = createJWTWithPayload({sessionHandle, userId, rt: hash(newRefreshToken), prt: hash(refreshToken), expiryTime, sessionInfo.jwtPayload, antiCsrfToken, lmrt: sessionInfo.lmrt}, jwtKey)
 CODE:     newFrontToken = similar to how it's created in create new session
    
 CODE:     set cookies to these new tokens using res object.
@@ -215,6 +215,34 @@ CODE: delete db row where sessionHandle = sessionHandle
 CODE: clear cookies if a row was deleted.
 ```
 
-# WORK IN PROGRESS BELOW---------------
-
 ## Regeneration of a session
+```
+Input from user:
+accessToken: from request
+userDataInJWT: JSON Object for new JWT payload. Can be null
+
+Logic:
+// The below function extracts the payload from the access token without verifying.
+// This is because it this function is only called after an access token has been verified already, 
+// so we do not want this to fail in case the current access token has expired during the 
+// course of API execution.
+CODE: accessTokenInfo = getInfoFromAccessTokenWithoutVerifying(accessToken)
+CODE: newJWTPayload = userDataInJWT == null ? getJWTPayloadFromDb() : userDataInJWT
+
+
+// lmrt stands for last manual regeneration time. It will be used to know when regenerating session
+// was called last, so that we can determine if a login screen needs to be shown (while the session is alive)
+CODE: lmrt =  now
+CODE: updateJWTPayload in db with newJWTPayload & lmrt
+
+
+// if the above succeeds but the below fails, it's OK since the client will get server error and will try
+// again. In this case, the JWT data will be updated again since the API will get the old JWT. In case there
+// is a refresh call, the new JWT will get the new data.
+CODE: if the access token has expired
+CODE:     return session info with the new JWT payload, but without updating the access token
+
+
+CODE: newAccessToken = createNewAccessToken with the old access token's info, except for new lmrt and jwtpayload.
+CODE: return newAccessToken
+```
