@@ -20,3 +20,6 @@ Instructions on how to install OpenJDK 12.0.2
 
 ### [Session pseudo code](https://github.com/supertokens/supertokens-core/wiki/Session-pseudo-code)
 Pseudo code for how session tokens are created, verified, refreshed, regenerated and revoked.
+
+### [How SuperTokens is tested](https://github.com/supertokens/supertokens-core/wiki/How-SuperTokens-is-tested)
+We talk about how we do unit and integration tests using CircleCI
