@@ -2,14 +2,15 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 
 ## Installing manually
 1) Please follow the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-core/blob/master/CONTRIBUTING.md) file for instructions on how to setup a development environment, make changes to the code and run tests.
-2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it. 
-3) Run `./startTestingEnv --wait`
-4) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `install`, `core` folder, `plugin` folder and the `plugin-interface` folder.
-5) Run `cp ./supertokens-core/config.yaml ./`
-6) To install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true $@` (you may need to use `sudo`, but first try without it)
-7) You can kill the process started in step 3. This should also remove the files / folders mentioned in step 4.
-8) Check that SuperTokens is installed by running `supertokens`
-9) To uninstall SuperTokens, run `supertokens uninstall`
+2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it.
+3) Based on your system OS, download the JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the copied `supertokens-root` folder. 
+4) Run `./startTestingEnv --wait`
+5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `install`, `core` folder, `plugin` folder and the `plugin-interface` folder.
+6) Run `cp ./supertokens-core/config.yaml ./`
+7) To install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true $@` (you may need to use `sudo`, but first try without it)
+8) You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5.
+9) Check that SuperTokens is installed by running `supertokens`
+10) To uninstall SuperTokens, run `supertokens uninstall`
 
 ## Creating a docker image
 Due to the code architecture, one docker image only works with one database. For example, you can build a docker image that has SuperTokens and works with a MySQL database, or one that only works with MongoDB. In fact, we distribute a docker image for each supported database.
