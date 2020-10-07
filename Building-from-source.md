@@ -3,7 +3,7 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 ## Installing manually
 1) Please follow the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-core/blob/master/CONTRIBUTING.md) file for instructions on how to setup a development environment, make changes to the code and run tests.
 2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it.
-3) Based on your system OS, download the JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the copied `supertokens-root` folder. 
+3) Based on your system OS, download the JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the `supertokens-root` folder. 
 4) Run `./startTestingEnv --wait`
 5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `install`, `core` folder, `plugin` folder and the `plugin-interface` folder.
 6) Run `cp ./supertokens-core/config.yaml ./`
