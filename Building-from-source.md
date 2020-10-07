@@ -1,7 +1,5 @@
 Building from source can allow you to customise SuperTokens as per your needs. This is recommended only for advanced users who are experts in authentication and security.
 
-**Please follow the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-core/blob/master/CONTRIBUTING.md) file for instructions on how to setup a development environment, make changes to the code and run tests.**
-
 ## Installing manually
 1) Please follow the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-core/blob/master/CONTRIBUTING.md) file for instructions on how to setup a development environment, make changes to the code and run tests.
 2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it. 
