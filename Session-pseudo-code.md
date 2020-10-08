@@ -1,3 +1,5 @@
+**Below is the pseudo code for implementing rotating refresh tokens (RRTs) in an efficient manner. The challenges of implementing RRTs are described in [this video](https://youtu.be/6Vzit514kZY?t=748)**
+
 The logic below is not a one-to-one mapping with the actual code. For example, the pseudo-code below does not optimise on number of db lookups, and it does not express the use of transactions for thread safety.
 
 ## Notation
