@@ -1,12 +1,11 @@
 The following information applies to all the repositories of SuperTokens.
 
-## Versioning
-All versions are in the `X.Y.Z` format:
-- `Z` changes: These are non-breaking changes. Usually, this means any changes that are not related to the API, configs, or anything that is user-facing.
-- `Y` changes: These are breaking changes, or if there is a change to any of the interfaces (FDI, CDI, plugin interface) associated with the repo
-- `X` changes: These are any major changes. Examples are a complete API rewrite, addition of a significant module (adding the feature of login / sign up from scratch).
+## Versioning of this repo
+We follow [semantic versioning](https://semver.org/). All versions are in the `X.Y.Z` format:
+- `Z` changes: These are non-breaking, no new features changes.
+- `Y` changes: These are non-breaking, with new features.
+- `X` changes: These are breaking changes.
 
-From the user's point of view, all that matters is the `X.Y` version, since `Z` increments are completely non-breaking.
 
 ## Git branches
 Branches are in the format of `X.Y`. Each version of the repo is in its own branch. For example, version `1.0.0` and version `1.0.4` will be in the branch `1.0` - just different commits.
