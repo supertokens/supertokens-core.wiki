@@ -25,4 +25,4 @@ Pseudo code for how session tokens are created, verified, refreshed, regenerated
 We talk about how we do unit and integration tests using CircleCI
 
 ### [Telemetry](https://github.com/supertokens/supertokens-core/wiki/Telemetry)
-Information about some of the data we collect and how to disable it.
+Information about some of the data we collect and how to disable / enable it.
