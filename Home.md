@@ -15,7 +15,7 @@ Instructions on how to build SuperTokens from source.
 ### [Versioning, git and releases](https://github.com/supertokens/supertokens-core/wiki/Versioning,-git-and-releases)
 About how git branches are organised based on versions, how testing and release tags work
 
-### [Installing OpenJDK 12.0.2 for Mac and Linux](https://github.com/supertokens/supertokens-core/wiki/Installing-OpenJDK-12.0.2-for-Mac-and-Linux)
+### [Installing OpenJDK for Mac and Linux](https://github.com/supertokens/supertokens-core/wiki/Installing-OpenJDK-for-Mac-and-Linux)
 Instructions on how to install OpenJDK 12.0.2
 
 ### [Session pseudo code](https://github.com/supertokens/supertokens-core/wiki/Session-pseudo-code)
