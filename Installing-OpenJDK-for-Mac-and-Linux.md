@@ -21,7 +21,7 @@ export PATH
 `java -version`  
 
 # For Mac  
-1. Download `OpenJDK 12.0.2` from [here](https://download.java.net/java/GA/jdk15.0.1/51f4f36ad4ef43e39d0dfdbaf6549e32/9/GPL/openjdk-15.0.1_osx-x64_bin.tar.gz)  
+1. Download `OpenJDK 15.0.1` from [here](https://download.java.net/java/GA/jdk15.0.1/51f4f36ad4ef43e39d0dfdbaf6549e32/9/GPL/openjdk-15.0.1_osx-x64_bin.tar.gz)  
 2. Navigate to the directory where the archive was downloaded and extract the file  
 `tar -xzvf openjdk-15.0.1_osx-x64_bin.tar.gz`  
 3. Install the JDK  
