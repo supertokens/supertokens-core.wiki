@@ -23,3 +23,4 @@
     - If a function has valid error states, those should be returned from the function like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`. That is, no throwing or errors unless it's a general error, or the type system for that language allows you to clearly define error types.
     - The implementaiton should take care of calling the pre API hook as well as fire the event hook.
 - All components and styles in the recipe should be overridable
+    - All divs etc that are styled, should have a `data-supertokens` and a `css` prop like so `<div data-supertokens="container" css={styles.container}>`.
