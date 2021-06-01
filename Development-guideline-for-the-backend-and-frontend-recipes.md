@@ -1,0 +1,25 @@
+## New Recipe guidelines for backend:
+- All CRUD operations for all objects in the db (as much as makes sense). For example, if we take email verification as a recipe, we want the user to be able to:
+    - Do the normal email verification flow (by generating the token etc..)
+    - Set if an email is verified or not (without any token)
+    - Know if an email is verified or not
+- Should be as decoupled from other recipes as possible so that it can be reused.
+- Should be as minimal as possible.
+- All sub recipes being used should be allowed to be overrided by an instance provided in the constructor. This will allow super recipes to also use these sub recipes without us creating multiple instances of those sub recipes.
+- Recipe interface should follow:
+    - Have one function per CRUD operation
+    - If a function has valid error states, those should be returned from the function like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`. That is, no throwing or errors unless it's a general error, or the type system for that language allows you to clearly define error types.
+    - If the input to the function is a request or response object (as in the case of session recipe), then it should use the abstracted request / response object and not a web framework specific one. Then the web framework specific implementation will override that function which users can then use.
+    - The input to each function should be as minimal as possible.
+- API interface should follow:
+    - They should use the abstracted request / response objects and not actually any framework specific objects.
+    - Valid error states should be returned as a 200 response. So the response should look like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`.
+
+## New Recipe guidelines for frontend:
+- Should be as decoupled from other recipes as possible so that it can be reused.
+- Should be as minimal as possible.
+- All sub recipes being used should be allowed to be overrided by an instance provided in the constructor. This will allow super recipes to also use these sub recipes without us creating multiple instances of those sub recipes.
+- Recipe interface should follow:
+    - If a function has valid error states, those should be returned from the function like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`. That is, no throwing or errors unless it's a general error, or the type system for that language allows you to clearly define error types.
+    - The implementaiton should take care of calling the pre API hook as well as fire the event hook.
+- All components and styles in the recipe should be overridable
