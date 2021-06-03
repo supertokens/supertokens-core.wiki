@@ -25,3 +25,4 @@
 - All components and styles in the recipe should be overridable
     - All divs etc that are styled, should have a `data-supertokens` and a `css` prop like so `<div data-supertokens="container" css={styles.container}>`.
 - Each component theme should have a globally unique name. The format should be {actualRecipeId}{Name of component}. For example `ThirdPartyEmailPasswordSignInButton`
+- Each theme component must be overridable.
