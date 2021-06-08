@@ -14,6 +14,7 @@
 - API interface should follow:
     - They should use the abstracted request / response objects and not actually any framework specific objects.
     - Valid error states should be returned as a 200 response. So the response should look like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`.
+- When doing input parsing for APIs, only check for what we care about. If the user has manually added some other fields to the request body, let them go through
 
 ## New Recipe guidelines for frontend:
 - Should be as decoupled from other recipes as possible so that it can be reused.
@@ -26,3 +27,4 @@
     - All divs etc that are styled, should have a `data-supertokens` and a `css` prop like so `<div data-supertokens="container" css={styles.container}>`.
 - Each component theme should have a globally unique name. The format should be {actualRecipeId}{Name of component}. For example `ThirdPartyEmailPasswordSignInButton`
 - Each theme component must be overridable.
+- When doing output parsing for an API call, only handle what we care about. If the user has manually added some other fields to response from the API, let them handle that.
