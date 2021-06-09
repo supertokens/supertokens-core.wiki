@@ -3,7 +3,7 @@ To help us improve **SuperTokens**, we collect the following metrics:
 **WE DON'T COLLECT ANY END USER DATA**
 
 ## From the core
-SuperTokens sends a periodic ping (every 24 hours) to our API with the SuperTokens core version and an anonymous ID stored in your database. This helps us know the number of users per core version.
+SuperTokens sends a periodic ping (every 24 hours) to our API with the SuperTokens core version and an anonymous ID stored in your database (only if you are NOT using the in memory db). This helps us know the number of users per core version.
 
 ### You can disable it by:
 **Using Docker**
