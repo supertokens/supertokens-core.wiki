@@ -19,8 +19,3 @@ The backend SDK sends your `appName` and `websiteDomain` to our API (based on wh
 
 ### You can disable it by:
 The main initialisation function takes a boolean called `telemetry`. Set it to `false`.
-
---------------
-More information about this can be found:
-- https://github.com/supertokens/supertokens-core/issues/116
-- https://github.com/supertokens/supertokens-node/issues/85
