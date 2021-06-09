@@ -3,7 +3,7 @@ To help us improve **SuperTokens**, we collect the following metrics:
 **WE DON'T COLLECT ANY END USER DATA**
 
 ## From the core
-SuperTokens sends a periodic ping (every 24 hours) to our API with the SuperTokens core version indicating that the server is alive. This helps us know when to deprecate unused SuperTokens core versions.
+SuperTokens sends a ping to our API with the SuperTokens core version indicating that the server is alive. This helps us know when to deprecate unused SuperTokens core versions.
 
 ### You can disable it by:
 **Using Docker**
