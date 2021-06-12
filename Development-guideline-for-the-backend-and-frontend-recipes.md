@@ -28,3 +28,6 @@
 - Each component theme should have a globally unique name. The format should be {actualRecipeId}{Name of component}. For example `ThirdPartyEmailPasswordSignInButton`
 - Each theme component must be overridable.
 - When doing output parsing for an API call, only handle what we care about. If the user has manually added some other fields to response from the API, let them handle that.
+
+## New recipe guidelines for core:
+- If the recipe doesn't create it's own user ID and / or uses userIds from another recipe, then it should not assume that the format of the userId is a UUID. See [this issue](https://github.com/supertokens/supertokens-core/issues/258).
