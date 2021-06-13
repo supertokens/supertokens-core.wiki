@@ -26,8 +26,13 @@
 - All components and styles in the recipe should be overridable
     - All divs etc that are styled, should have a `data-supertokens` and a `css` prop like so `<div data-supertokens="container" css={styles.container}>`.
 - Each component theme should have a globally unique name. The format should be {actualRecipeId}{Name of component}. For example `ThirdPartyEmailPasswordSignInButton`
-- Each theme component must be overridable.
+- Each theme component must be overridable (using the `withOverride` component).
 - When doing output parsing for an API call, only handle what we care about. If the user has manually added some other fields to response from the API, let them handle that.
 
 ## New recipe guidelines for core:
+### Table / schema design
 - If the recipe doesn't create it's own user ID and / or uses userIds from another recipe, then it should not assume that the format of the userId is a UUID. See [this issue](https://github.com/supertokens/supertokens-core/issues/258).
+- If an "object" can semantically mean the same thing across recipes, then extract that into it's own isolated table. For example, a user is semantically the same across thirdparty and emailpassword recipe. ThirdpartyEmailpassword would want to combine the two for counting and pagination purposes. So we should extract them into its own recipe independent table. See https://github.com/supertokens/supertokens-core/issues/259.
+- Foreign key constraint must be isolated to be within the tables of a recipe.
+- Store minimal information in a table
+- Indexes should be created based on types of expected queries
