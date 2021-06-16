@@ -15,6 +15,10 @@
     - They should use the abstracted request / response objects and not actually any framework specific objects.
     - Valid error states should be returned as a 200 response. So the response should look like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`.
 - When doing input parsing for APIs, only check for what we care about. If the user has manually added some other fields to the request body, let them go through
+- There should be one file where all the functions exposed by this recipe are listed and documented. This file will be linked from the docs as API documentation.
+   - For functions
+   - For API override interface
+   - For function override interface
 
 ## New Recipe guidelines for frontend:
 - Should be as decoupled from other recipes as possible so that it can be reused.
@@ -28,6 +32,10 @@
 - Each component theme should have a globally unique name. The format should be {actualRecipeId}{Name of component}. For example `ThirdPartyEmailPasswordSignInButton`
 - Each theme component must be overridable (using the `withOverride` component).
 - When doing output parsing for an API call, only handle what we care about. If the user has manually added some other fields to response from the API, let them handle that.
+- There should be one file where all the functions exposed by this recipe are listed and documented. This file will be linked from the docs as API documentation.
+   - For functions
+   - For component override interface
+   - For functions override interface
 
 ## New recipe guidelines for core:
 ### Table / schema design
