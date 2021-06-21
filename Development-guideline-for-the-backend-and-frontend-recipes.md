@@ -45,3 +45,4 @@
 - Foreign key constraint must be isolated to be within the tables of a recipe.
 - Store minimal information in a table
 - Indexes should be created based on types of expected queries
+- Change get count and pagination API specs + tests
