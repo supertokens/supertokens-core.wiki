@@ -45,4 +45,7 @@
 - Foreign key constraint must be isolated to be within the tables of a recipe.
 - Store minimal information in a table
 - Indexes should be created based on types of expected queries
+
+### Core guidelines:
 - Change get count and pagination API specs + tests
+- Plugin interface user objects should be directly sent as API response. If you want to hide a property from a response, use the `transient` keyword like `public transient final String passwordHash;`
