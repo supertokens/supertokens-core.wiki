@@ -49,3 +49,6 @@
 ### Core guidelines:
 - Change get count and pagination API specs + tests
 - Plugin interface user objects should be directly sent as API response. If you want to hide a property from a response, use the `transient` keyword like `public transient final String passwordHash;`
+- APIs in core can interact with other recipes - as long as if the backend SDK repeats certain operations, it's ok. For example, in thirdparty sign up, we also mark the email as verified in the core. We should do the same explicitly in the backend SDK post sign up as well (i.e. call emailVerify recipe function in the backend API). This has two benefits:
+   - If a user is calling just the signUp core function manually, then email verificaiton will be marked as true (based on the input), without any extra function calls.
+   - If a user has overriden the impl of email verification entirely, then our backend API will call that function as well - the core will have this as marked true too, but that is OK as it is ignored).
