@@ -24,5 +24,5 @@ Pseudo code for how session tokens are created, verified, refreshed, regenerated
 ### [Telemetry](https://github.com/supertokens/supertokens-core/wiki/Telemetry)
 Information about some of the data we collect and how to disable / enable it.
 
-### [Development guideline for the backend and frontend recipes](https://github.com/supertokens/supertokens-core/wiki/Development-guideline-for-the-backend-and-frontend-recipes)
+### [Recipe development guideline for the backend and frontend recipes](https://github.com/supertokens/supertokens-core/wiki/Development-guideline-for-the-backend-and-frontend-recipes)
 Guidelines on what principles to follow when making a new recipe.
