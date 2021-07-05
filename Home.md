@@ -21,9 +21,6 @@ Instructions on how to install OpenJDK
 ### [Session pseudo code](https://github.com/supertokens/supertokens-core/wiki/Session-pseudo-code)
 Pseudo code for how session tokens are created, verified, refreshed, regenerated and revoked.
 
-### [How SuperTokens is tested](https://github.com/supertokens/supertokens-core/wiki/How-SuperTokens-is-tested)
-We talk about how we do unit and integration tests using CircleCI
-
 ### [Telemetry](https://github.com/supertokens/supertokens-core/wiki/Telemetry)
 Information about some of the data we collect and how to disable / enable it.
 
