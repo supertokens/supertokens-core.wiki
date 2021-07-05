@@ -1,6 +1,4 @@
-## The below information is based on version `2.4.0`
-
----------
+--------
 
 `.circleci/`: This contains the CircleCI config for running tests. In this folder, the tests start from `doTests.sh` which runs all the unit tests for the core with MySQL and MongoDB - one database for each type of plugin interface. The tests run whenever a dev tag is added to a commit. Dev tags have the format of `dev-vX.Y.Z` where `X.Y.Z` is the version of the core in that commit.
 
@@ -53,7 +51,7 @@
 
 ---------
 
-`src/main/java/io/supertokens/`: This contains the source code of the core.
+`src/main/java/io/supertokens/`: This contains the source code of the core. The explanation of some of the files / folders are:
 - `Main.java`: This is where the program starts. It loads the `config.yaml` file, starts a few cronjobs, starts the webserver and adds listeners for the kill signal.
 - `cliOptions/`: Responsible for loading the CLI options passed to this program. The options specify the location of the install directory, the port and host to bind on etc..
 - `config/`: Contains classes that load, verify and store the contents of the `config.yaml` file
@@ -61,6 +59,9 @@
 - `session/`: Contains the core logic for managing session tokens
 - `storageLayer`: Is an abstraction of the underlying storage being used.
 - `webserver/`: Contains the code for registering routes and their logic.
+- `emailpassword/`: Contains the core logic for emailpassword recipe
+
+There are other files as well...
 
 ---------
 
