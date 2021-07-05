@@ -14,6 +14,7 @@
 - API interface should follow:
     - They should use the abstracted request / response objects and not actually any framework specific objects.
     - Valid error states should be returned as a 200 response. So the response should look like `{status: "OK", ...} | {status: "ERROR_1", ...} | {status: "ERROR_2", ...}`.
+    - The implementation of the API should only use functions from the `input` param, or from other recipes that can be imported by the user without going through the build folder. This allows users to copy / paste API implementations and modify them as per their needs.
 - When doing input parsing for APIs, only check for what we care about. If the user has manually added some other fields to the request body, let them go through
 - There should be one file where all the functions exposed by this recipe are listed and documented. This file will be linked from the docs as API documentation.
    - For functions
