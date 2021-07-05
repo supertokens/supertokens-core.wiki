@@ -1,10 +1,12 @@
 The following information applies to all the repositories of SuperTokens.
 
 ## Versioning of this repo
-We follow [semantic versioning](https://semver.org/). All versions are in the `X.Y.Z` format:
+We follow [semantic versioning](https://semver.org/). All versions are in the `X.Y.Z` format (assuming `X`, `Y`, `Z` > `0`):
 - `Z` changes: These are non-breaking, no new features changes.
 - `Y` changes: These are non-breaking, with new features.
 - `X` changes: These are breaking changes.
+
+If `X` is `0`, then `Y` is incremented for breaking changes, and `Z` for all other types of changes.
 
 
 ## Git branches
