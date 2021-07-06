@@ -21,6 +21,7 @@
    - For API override interface
    - For function override interface
 - Recipe functions should be as isolated as possible.. this means that they should not have to use other recipes (as much as possible). For example, in sign up, we want to first create a new user in the core, and then create a new session. Both of those operations should not happen with one recipe function, and should happen in the api function instead.
+- When adding a new web framework support, unless the repo is specifically for that framework, we should not add the framework as a dependency. We can add it as a dev dependency though.
 
 ## New Recipe guidelines for frontend:
 - Should be as decoupled from other recipes as possible so that it can be reused.
