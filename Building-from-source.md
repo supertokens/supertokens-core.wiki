@@ -5,12 +5,13 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it.
 3) Based on your system OS, download the JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the `supertokens-root` folder. 
 4) Run `./startTestingEnv --wait`
-5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `install`, `core` folder, `plugin` folder and the `plugin-interface` folder.
-6) Run `cp ./supertokens-core/config.yaml ./`
-7) To install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true $@` (you may need to use `sudo`, but first try without it)
-8) You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5.
-9) Check that SuperTokens is installed by running `supertokens`
-10) To uninstall SuperTokens, run `supertokens uninstall`
+5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `core` folder, `plugin` folder and the `plugin-interface` folder.
+6) In `supertokens-root`, run `cp temp/config.yaml .`
+7) To install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true install` (you may need to use `sudo`, but first try without it)
+7.1) You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5.
+7.2) Check that SuperTokens is installed by running `supertokens`
+7.3) To uninstall SuperTokens, run `supertokens uninstall`
+8) If you do not want to install SuperTokens and just run the core using `java` directly, run `java -Djava.security.egd=file:/dev/urandom -classpath "./core/*:./plugin-interface/*" io.supertokens.Main ./` in the `supertokens-root` folder.
 
 ## Creating a docker image
 Due to the code architecture, one docker image only works with one database. For example, you can build a docker image that has SuperTokens and works with a MySQL database, or one that only works with MongoDB. In fact, we distribute a docker image for each supported database.
@@ -22,7 +23,7 @@ To build your own:
 4) Copy the `supertokens-root` folder into the cloned directory. For example, if building for MySQL, run `cp -rf ./supertokens-root ./supertokens-docker-mysql`
 5) Download the linux JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the copied `supertokens-root` folder.
 6) Go into the copied `supertokens-root` folder and run `./startTestingEnv --wait`
-7) Open a new terminal in the cloned docker repo, and run `cp supertokens-root/supertokens-core/config.yaml supertokens-root/`
+7) Open a new terminal in the cloned docker repo, and run `cp supertokens-root/temp/config.yaml supertokens-root/`
 8) Open the `Dockerfile` in an editor.
 9) Remove the following lines (should be line number 2 onwards):
     ```
