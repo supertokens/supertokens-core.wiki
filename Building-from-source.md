@@ -7,10 +7,7 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 4) Run `./startTestingEnv --wait`
 5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `core` folder, `plugin` folder and the `plugin-interface` folder.
 6) In `supertokens-root`, run `cp temp/config.yaml .`
-7) To install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true install` (you may need to use `sudo`, but first try without it)
-7.1) You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5.
-7.2) Check that SuperTokens is installed by running `supertokens`
-7.3) To uninstall SuperTokens, run `supertokens uninstall`
+7) If you want to install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true install` (you may need to use `sudo`, but first try without it). You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5. Then check that SuperTokens is installed by running `supertokens`. Finally, to uninstall SuperTokens, run `supertokens uninstall`
 8) If you do not want to install SuperTokens and just run the core using `java` directly, run `java -Djava.security.egd=file:/dev/urandom -classpath "./core/*:./plugin-interface/*" io.supertokens.Main ./` in the `supertokens-root` folder.
 
 ## Creating a docker image
