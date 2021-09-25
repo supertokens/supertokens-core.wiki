@@ -19,7 +19,7 @@ To build your own:
 3) Clone the repo you found in the previous step and make sure that it's side-by-side to the `supertokens-root` folder.
 4) Copy the `supertokens-root` folder into the cloned directory. For example, if building for MySQL, run `cp -rf ./supertokens-root ./supertokens-docker-mysql`
 5) Download the linux JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the copied `supertokens-root` folder.
-6) Go into the copied `supertokens-root` folder and run `./startTestingEnv --wait`
+6) Go into the copied `supertokens-root` folder and run `./startTestingEnv --wait` (AND KEEP IT RUNNING - DO NOT QUIT IT DURING THE NEXT STEPS)
 7) Open a new terminal in the cloned docker repo, and run `cp supertokens-root/temp/config.yaml supertokens-root/`
 8) Open the `Dockerfile` in an editor.
 9) Remove the following lines (should be line number 2 onwards):
