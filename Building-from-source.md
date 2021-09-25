@@ -4,7 +4,7 @@ Building from source can allow you to customise SuperTokens as per your needs. T
 1) Please follow the [CONTRIBUTING.md](https://github.com/supertokens/supertokens-core/blob/master/CONTRIBUTING.md) file for instructions on how to setup a development environment, make changes to the code and run tests.
 2) Make sure you are in the `supertokens-root` folder, and have `supertokens-core`, `supertokens-plugin-interface` and a SuperTokens plugin repo in it.
 3) Based on your system OS, download the JRE from [supertokens-jre](https://github.com/supertokens/jre), extract the ZIP, rename the folder to `jre` and put it in the `supertokens-root` folder. 
-4) Run `./startTestingEnv --wait`
+4) Run `./startTestingEnv --wait` (AND KEEP IT RUNNING - DO NOT QUIT IT DURING THE NEXT STEPS)
 5) Open a new terminal in `supertokens-root` and run `ls`. Make sure you see `core` folder, `plugin` folder and the `plugin-interface` folder.
 6) In `supertokens-root`, run `cp temp/config.yaml .`
 7) If you want to install SuperTokens on your machine, run `java -classpath "./cli/*" io.supertokens.cli.Main true install` (you may need to use `sudo`, but first try without it). You can kill the process started in step 4. This should also remove the files / folders mentioned in step 5. Then check that SuperTokens is installed by running `supertokens`. Finally, to uninstall SuperTokens, run `supertokens uninstall`
