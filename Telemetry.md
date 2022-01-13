@@ -14,7 +14,7 @@ Pass `DISABLE_TELEMETRY=true` as an env variable in the docker run command
 
 Set `disable_telemetry: true` in config.yaml.
 
-## From the driver
+## From the backend SDK
 The backend SDK sends your `appName` and `websiteDomain` to our API (based on what you have provided in the config object). This helps us learn more about how SuperTokens is used, and helps us get in touch with users in case of important security updates.
 
 ### You can disable it by:
