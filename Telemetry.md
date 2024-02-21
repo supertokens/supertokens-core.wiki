@@ -3,9 +3,13 @@ To help us improve **SuperTokens**, we collect the following metrics:
 **WE DON'T COLLECT ANY END USER DATA**
 
 ## From the core
-SuperTokens sends a periodic ping (every 24 hours) to our API with the SuperTokens core version and an anonymous ID stored in your database (only if you are NOT using the in memory db). The ping also contains the MAU count as seen by the core for the last month.
+SuperTokens sends a periodic ping (every 24 hours) to our API with:
+- The SuperTokens core version 
+- An anonymous ID stored in your database (only if you are NOT using the in memory db).
+- The MAU count and the total user count.
+- The emails you use to access the user management dashboard login (this is not end user data).
 
-If you have added a license key to the core, we also send any ee feature's stats. For example, if you have enabled multiple dashboard users, we also send the number of dashboard users to our servers. To see all the info that's sent based on features, see [this file.](https://github.com/supertokens/supertokens-core/blob/master/ee/src/main/java/io/supertokens/ee/EEFeatureFlag.java#L145)
+If you have added a license key to the core, we also send any ee feature stats. For example, if you have enabled multi tenancy, we also send the number of tenants and the login methods configured for each tenant (for billing purposes). To see all the info that's sent based on features, see [this file.](https://github.com/supertokens/supertokens-core/blob/master/ee/src/main/java/io/supertokens/ee/EEFeatureFlag.java#L145)
 
 ### You can disable it by:
 **Using Docker**
