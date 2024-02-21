@@ -14,7 +14,7 @@ If you have added a license key to the core, we also send any ee feature stats. 
 ### You can disable it by:
 **Using Docker**
 
-Pass `DISABLE_TELEMETRY=true` as an env variable in the docker run command. Note that this will not disable the license key stats, if you have added a license key, and will only disable the anonymous telemetry ID. If you also want to disable sending the license key stats, you can ask us for a stateless license key - [email us for more information](mailto:team@supertokens.com)
+Pass `DISABLE_TELEMETRY=true` as an env variable in the docker run command. Note that this will not disable the license key stats, if you have added a license key, and will only disable the telemetry info. If you also want to disable sending the license key stats, you can ask us for a stateless license key - [email us for more information](mailto:team@supertokens.com)
 
 **Not using Docker**
 
